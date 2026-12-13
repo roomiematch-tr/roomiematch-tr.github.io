@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoomieMatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#23275E;--navy2:#181b45;--silver:#7D8286;--blue:#4a63e7;--sky:#a9b8ff;
+--bg:light-dark(#fff,#0f1130);--ink:light-dark(#171a3d,#eef0fb);--soft:light-dark(#5f6470,#aab0c8);
+--mist:light-dark(#f4f5f9,#14173b);--card:light-dark(#fff,#191c47);--line:light-dark(#e4e6ee,#2b2f63);--acc:light-dark(#3a52d6,#a9b8ff);--accbg:light-dark(#eef1ff,#252a66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}
+.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sub{color:var(--soft);margin-top:12px;max-width:36em;font-size:17px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+nav{position:sticky;top:0;z-index:10;background:var(--navy2);color:#fff;padding:0 max(5vw,18px)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em;color:#fff}
+.logo span{color:var(--sky)}
+nav .links{display:flex;gap:24px;margin-left:auto;align-items:center;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-size:15px;font-weight:500;color:#c9cde6}
+nav .links a:hover{color:#fff}
+.lang{display:inline-flex;border:1px solid #3a3f7a;border-radius:10px;padding:3px;gap:2px}
+.lang button{background:none;border:0;color:#c9cde6;font:600 13px "Plus Jakarta Sans",sans-serif;min-height:32px;min-width:38px;border-radius:7px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;border:1px solid transparent;font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--navy);color:#fff;transition:background .15s}
+.btn:hover{background:var(--navy2)}
+.btn.w{background:#fff;color:var(--navy)}.btn.w:hover{background:#e9ecfb}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+.btn.line:hover{background:rgb(255 255 255/.08)}
+.btn.out{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.out:hover{border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
+nav .btn{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative;z-index:1}
+.hero .lead{font-size:18px;color:#c9cde6;margin:20px 0 32px;max-width:32em}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px;color:#c9cde6;font-size:14px}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{flex:none}
+.mock{position:relative;padding:8px 0 clamp(80px,9vw,120px)}
+.phone{background:#fff;color:#171a3d;border-radius:24px;padding:20px;box-shadow:0 30px 60px rgb(5 7 30/.45);max-width:440px;margin-left:auto}
+.phone .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#5f6470;margin-bottom:14px}
+.mrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #eceef5}
+.mrow:first-of-type{border-top:0}
+.mrow small{display:block;color:#5f6470;font-size:13px}
+.float{position:absolute;left:0;bottom:clamp(40px,5vw,70px);background:#fff;color:#171a3d;border-radius:16px;padding:14px 16px;box-shadow:0 20px 40px rgb(5 7 30/.35);display:flex;gap:12px;align-items:center;font-size:14px;max-width:270px}
+.float b{display:block}
+.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;display:block;z-index:0}
+.ring{--v:80;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--blue) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring b{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--ink)}
+.phone .ring{background:conic-gradient(var(--blue) calc(var(--v)*1%),#e4e6ee 0)}
+.phone .ring b{background:#fff;color:#171a3d}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;background:var(--accbg);color:var(--acc);flex:none}
+.phone .av{background:#eef1ff;color:#3a52d6}
+.av.n,.phone .av.n{background:var(--navy);color:#fff}
+.av.s,.phone .av.s{background:#e7e8ec;color:#3f4350}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.hw{background:var(--mist);border-radius:20px;padding:24px;display:grid;gap:14px;align-content:start}
+.hw .vis{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:140px;display:grid;gap:10px;align-content:center}
+.hw p{color:var(--soft);font-size:15px}
+.fake{min-height:40px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--soft);gap:8px;justify-content:space-between;overflow:hidden}
+.fake span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.okc{color:#fff;background:var(--blue);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+.sl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+.sl i{height:6px;border-radius:9px;background:linear-gradient(90deg,var(--blue) var(--w),var(--line) 0)}
+.app{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.side{position:sticky;top:88px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:500;color:var(--soft)}
+input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{padding:0;border:0;accent-color:var(--blue);background:none}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--navy);flex:none;margin-top:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:#d6336c;font-size:14px;font-weight:600}
+.reshead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.reshead p{color:var(--soft);font-size:14px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--soft);min-height:36px;padding:0 14px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.cards{display:grid;gap:14px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.mc .hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.mc h3 span{font-weight:500;font-size:14px;color:var(--soft);margin-left:6px;letter-spacing:0}
+.meta{color:var(--soft);font-size:14px;margin-top:2px}
+.sum{margin-top:14px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px;background:var(--accbg);color:var(--acc)}
+.tag.x{background:var(--mist);color:var(--soft)}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.stars{display:flex;align-items:center;font-size:13px;color:var(--soft)}
+.stars button{background:none;border:0;cursor:pointer;font-size:20px;line-height:1;width:30px;height:40px;color:var(--line);padding:0}
+.stars button.on{color:var(--blue)}
+.ar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--soft);font:500 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;min-height:40px;padding:0 8px}
+.linkbtn:hover{color:var(--ink)}
+.heart{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--soft);padding:0;flex:none}
+.heart svg{width:18px;height:18px}
+.heart.on{color:#e03163;border-color:#f3c2d0}
+.heart.on path{fill:currentColor}
+.note{background:var(--accbg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px}
+.status{font-size:13px;font-weight:600;color:var(--acc)}
+.fine{font-size:13px;color:var(--soft);margin-top:14px}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative}
+.room svg.pic{display:block;width:100%;height:150px}
+.room .heart{position:absolute;top:12px;right:12px}
+.room .bd{padding:16px 18px 18px;display:grid;gap:4px}
+.room .pr{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.room .pr small{font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+.room p{color:var(--soft);font-size:14px}
+.room .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accbg);color:var(--acc);white-space:nowrap}
+.badge.p{background:#fff4d6;color:#7a5600}
+.badge.r{background:#ffe3ea;color:#a61e4d}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:20px;color:var(--soft)}
+.mistbg{background:var(--mist)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px;align-content:start}
+.plan.hot{background:var(--navy);color:#fff;border-color:var(--navy)}
+.plan .p{font-size:38px;font-weight:800;letter-spacing:-.03em}
+.plan .p small{font-size:15px;font-weight:500;opacity:.7;letter-spacing:0}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:var(--accbg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5 7.8 12 13 6.5' fill='none' stroke='%234a63e7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan.hot li::before{background-color:rgb(255 255 255/.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5 7.8 12 13 6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plan .t{font-size:14px;color:var(--soft)}.plan.hot .t{color:#c9cde6}
+.plan .btn{margin-top:6px}
+.plan:not(.hot) .btn{background:transparent;color:var(--ink);border-color:var(--line)}
+.plan:not(.hot) .btn:hover{border-color:var(--ink)}
+.plan.hot .btn{background:#fff;color:var(--navy)}
+.safe{background:var(--navy2);color:#fff}
+.safe .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px}
+.safe .ic{width:48px;height:48px;border-radius:14px;background:rgb(255 255 255/.08);display:grid;place-items:center;margin-bottom:16px}
+.safe p{color:#c9cde6;margin-top:8px;font-size:15px}
+.fb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.scale{display:flex;gap:8px;flex-wrap:wrap}
+.scale label{display:block;position:relative}
+.scale input{position:absolute;opacity:0;width:1px;height:1px}
+.scale span{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.scale input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}
+.scale input:focus-visible+span{outline:3px solid var(--sky)}
+.q{display:grid;gap:8px;font-weight:600;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.kpis div{background:var(--card);padding:22px}
+.kpis b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em}
+.kpis span{font-size:14px;color:var(--soft)}
+.kpis em{display:block;font-style:normal;font-size:13px;color:var(--acc);font-weight:600;margin-top:4px}
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--soft)}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:10px}
+footer{background:var(--navy2);color:#aab0c8;font-size:14px;padding:56px max(5vw,18px) 32px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:15px;margin-bottom:10px}
+footer a,footer .fl{display:block;text-decoration:none;padding:3px 0;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+footer a:hover,footer .fl:hover{color:#fff}
+footer .bt{grid-column:1/-1;border-top:1px solid #2b2f63;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+dialog{border:0;border-radius:22px;padding:0;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);box-shadow:0 30px 60px rgb(5 7 30/.4);overflow-y:auto}
+dialog.wide{width:min(640px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(15 17 48/.6)}
+dialog .in{padding:26px;display:grid;gap:16px}
+.x{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x button.cl{background:none;border:0;font-size:26px;color:var(--soft);cursor:pointer;width:44px;height:44px;flex:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px}
+.or i{flex:1;height:1px;background:var(--line)}
+.pf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.pf .av{width:60px;height:60px;font-size:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.kv{background:var(--mist);border-radius:12px;padding:10px 12px;font-size:14px}
+.kv span{display:block;color:var(--soft);font-size:12px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.li:first-child{border-top:0}
+.sec h3{font-size:15px;margin-bottom:6px}
+.chat{display:flex;flex-direction:column;gap:8px;height:min(48dvh,360px);overflow-y:auto;background:var(--mist);border-radius:14px;padding:14px}
+.msg{max-width:80%;padding:9px 13px;border-radius:14px;font-size:15px;background:var(--card);border:1px solid var(--line);align-self:flex-start}
+.msg.me{align-self:flex-end;background:var(--navy);color:#fff;border-color:var(--navy)}
+.msg small{display:block;font-size:11px;opacity:.65;margin-top:2px}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mod .it{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.mod .it p{font-size:14px;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy2);color:#fff;padding:14px 20px;border-radius:14px;font-size:15px;z-index:30;max-width:calc(100vw - 32px);box-shadow:0 12px 30px rgb(5 7 30/.3);display:none}
+.toast.show{display:block}
+@media(max-width:920px){.hero .wrap,.app,.fb,.faqg{grid-template-columns:minmax(0,1fr)}.how,.plans,.safe .g{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side{position:static}.phone{margin:0 auto}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){nav .links a{display:none}nav .links{gap:10px}.float{display:none}.mc .hd{grid-template-columns:auto minmax(0,1fr)}.mc .ring{grid-column:1/-1;grid-row:1;justify-self:start}}
+@media(max-width:420px){.filters,.grid2{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:10px}.logo{font-size:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#fff"/><path d="M8 15.5 15 9.5l7 6V22H8z" fill="#23275E"/><circle cx="12.6" cy="17.2" r="1.7" fill="#fff"/><circle cx="17.4" cy="17.2" r="1.7" fill="#a9b8ff"/></svg>Roomie<span>Match</span></a>
+  <div class="links"><a href="#how" data-tr="Nasıl çalışır">How it works</a><a href="#match" data-tr="Eşleşmeler">Matches</a><a href="#rooms" data-tr="Odalar">Rooms</a><a href="#plans" data-tr="Planlar">Plans</a><a href="#faq" data-tr="SSS">FAQ</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="tr">TR</button></div>
+  <button class="btn sm" id="navAuth" type="button">Sign up</button></div>
+</div></nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div style="padding-bottom:clamp(40px,6vw,100px)">
+      <h1 data-tr="Gerçekten anlaşabileceğin bir ev arkadaşı bul">Find a roommate you'll actually get along with</h1>
+      <p class="lead" data-tr="RoomieMatch, İstanbul'daki doğrulanmış üniversite öğrencilerinin bütçelerini, semtlerini ve günlük alışkanlıklarını karşılaştırır ve hayatına en uygun kişileri gösterir.">RoomieMatch compares budgets, neighbourhoods and daily habits between verified university students in Istanbul, and shows you who fits your life best.</p>
+      <div class="row"><button class="btn w" type="button" id="heroSign" data-tr="Ücretsiz profil oluştur">Create free profile</button><a class="btn line" href="#match" data-tr="Eşleşmeyi dene">Try matching</a></div>
+      <div class="trust">
+        <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#a9b8ff" opacity=".25"/><path d="M5 9.4 7.7 12 13 6.6" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round"/></svg><i style="font-style:normal" data-tr="Doğrulanmış .edu.tr hesapları">Verified .edu.tr accounts</i></span>
+        <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#a9b8ff" opacity=".25"/><path d="M5 9.4 7.7 12 13 6.6" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round"/></svg><i style="font-style:normal" data-tr="Öğrencilere ücretsiz">Free for students</i></span>
+        <span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#a9b8ff" opacity=".25"/><path d="M5 9.4 7.7 12 13 6.6" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round"/></svg><i style="font-style:normal" data-tr="KVKK uyumlu">KVKK compliant</i></span>
+      </div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="phone">
+        <div class="top"><b style="color:#171a3d;font-size:15px" data-tr="En iyi eşleşmelerin">Your top matches</b><span data-tr="Kavacık · en fazla 15.000 TL">Kavacık · up to 15.000 TL</span></div>
+        <div class="mrow"><div class="av n">E</div><div><b>Elif, 20</b><small data-tr="Bilgisayar Müh. · çok düzenli · sakin">Computer Eng. · very tidy · quiet</small></div><div class="ring" style="--v:92"><b>92%</b></div></div>
+        <div class="mrow"><div class="av">D</div><div><b>Deniz, 22</b><small data-tr="Eczacılık · sakin · sigara içmiyor">Pharmacy · quiet · non-smoker</small></div><div class="ring" style="--v:84"><b>84%</b></div></div>
+        <div class="mrow"><div class="av s">B</div><div><b>Burak, 23</b><small data-tr="Endüstri Müh. · dengeli · düzenli">Industrial Eng. · balanced · tidy</small></div><div class="ring" style="--v:78"><b>78%</b></div></div>
+      </div>
+      <div class="float"><div class="av n" style="width:40px;height:40px;font-size:15px">E</div><div><b data-tr="Elif isteğini kabul etti">Elif accepted your request</b><span style="color:#5f6470" data-tr="Artık mesajlaşabilirsiniz">You can now message each other</span></div></div>
+    </div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120V92h60V78h18v14h40V70h10V50l6-8 6 8v20h10v22h70V84h26v8h30l60-34 60 34h40V60h8V40h4v20h8v32h50V80h30v12h44V72c0-14 20-26 40-26s40 12 40 26v20h18V30h4V20h4v10h4v62h30V86h60v6h40L870 60l20 32h60V74h24v18h50V64h6V44l5-7 5 7v20h6v28h60V80h40v12h70V70h20v22h80V84h40v36z" fill="#1e2152"/>
+    <path d="M0 120v-10h1440v10z" fill="#181b45"/>
+  </svg>
+</header>
+
+<section class="band" id="how"><div class="wrap">
+  <div class="head"><div><h2 data-tr="Doğru ev arkadaşına üç adım">Three steps to the right flatmate</h2><p class="sub" data-tr="Kalabalık sosyal medya gruplarında kaybolmaya son. Nasıl yaşadığını anlat, karşılaştırmayı biz yapalım.">No more scrolling through crowded social media groups. Tell us how you live, and we do the comparing.</p></div></div>
+  <div class="how">
+    <article class="hw">
+      <div class="vis"><div class="fake"><span>elif.k@std.medipol.edu.tr</span><span class="okc">✓</span></div><div class="fake" style="background:var(--navy);color:#fff;border-color:var(--navy);justify-content:center;font-weight:600" data-tr="Öğrenci e-postasını doğrula">Verify student email</div></div>
+      <h3 data-tr="Öğrenci e-postanla katıl">Join with your student email</h3><p data-tr="Sadece .edu.tr adresleri kayıt olabilir, böylece tanıştığın herkes gerçek bir üniversite öğrencisidir.">Only .edu.tr addresses can register, so everyone you meet is a real university student.</p>
+    </article>
+    <article class="hw">
+      <div class="vis"><div class="sl"><span data-tr="Bütçe">Budget</span><i style="--w:60%"></i></div><div class="sl"><span data-tr="Düzen">Tidiness</span><i style="--w:80%"></i></div><div class="sl"><span data-tr="Uyku saati">Bedtime</span><i style="--w:45%"></i></div><div class="sl"><span data-tr="Sosyallik">Social life</span><i style="--w:30%"></i></div></div>
+      <h3 data-tr="Nasıl yaşadığını anlat">Describe how you live</h3><p data-tr="Bütçe, semt, uyku saati, düzen, sigara, evcil hayvan, misafir, gürültü, evde geçen zaman, ders çalışma saati ve kişisel alan hakkında 11 kısa soru.">Eleven short questions on budget, district, bedtime, tidiness, smoking, pets, guests, noise, time at home, study hours and personal space.</p>
+    </article>
+    <article class="hw">
+      <div class="vis" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px"><div class="ring" style="--v:92"><b>92%</b></div><div style="font-size:14px"><b>Elif · Kavacık</b><br><span style="color:var(--soft)" data-tr="Aynı uyku saati, ikiniz de çok düzenli, sigara yok">Same bedtime, both very tidy, no smoking</span></div></div>
+      <h3 data-tr="En uygun eşleşmelerinle tanış">Meet your best matches</h3><p data-tr="Herkes bir uyum puanı ve kısa bir gerekçe alır. İki taraf da kabul edince mesajlaşmaya başlarsınız.">Everyone gets a compatibility score and a short reason. Once both of you accept, you can start messaging.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band mistbg" id="match"><div class="wrap">
+  <div class="head"><div><h2 data-tr="Dene: eşleşmelerin">Try it: your matches</h2><p class="sub" data-tr="Tercihlerini değiştir, liste anında yeniden sıralansın.">Adjust your preferences and the list re-ranks instantly.</p></div></div>
+  <div class="app">
+    <div class="panel side">
+      <form id="f">
+        <div class="two">
+          <label><span data-tr="En yüksek bütçe">Max budget</span><small data-tr="TL / ay">TL / month</small><input id="budget" type="number" min="3000" max="60000" step="500" value="15000"></label>
+          <label><span data-tr="Semt">District</span><small data-tr="tercih edilen">preferred</small><select id="district"></select></label>
+        </div>
+        <label><span data-tr="Uyku saati">Bedtime</span><select id="sleep"><option value="0" data-tr="Erken (23:00'ten önce)">Early (before 23:00)</option><option value="1" selected data-tr="Normal (23:00–01:00)">Normal (23:00–01:00)</option><option value="2" data-tr="Geç (01:00'den sonra)">Late (after 01:00)</option></select></label>
+        <label><span><span data-tr="Düzen">Tidiness</span> · <span id="cleanV" style="color:var(--acc)"></span></span><input id="clean" type="range" min="1" max="5" value="4"></label>
+        <div class="two">
+          <label><span data-tr="Sigara">Smoking</span><select id="smoke"><option value="no" data-tr="İçmiyorum">Non-smoker</option><option value="yes" data-tr="İçiyorum">Smoker</option></select></label>
+          <label><span data-tr="Evcil hayvan">Pets</span><select id="pets"><option value="ok" data-tr="Olabilir">Pets are fine</option><option value="no" data-tr="İstemiyorum">No pets</option></select></label>
+        </div>
+        <div class="two">
+          <label><span data-tr="Misafir">Guests</span><select id="guests"><option value="0" data-tr="Nadiren">Rarely</option><option value="1" data-tr="Bazen">Sometimes</option><option value="2" data-tr="Sık sık">Often</option></select></label>
+          <label><span data-tr="Ev ortamı">Home vibe</span><select id="noise"><option value="0" data-tr="Sakin">Quiet</option><option value="1" data-tr="Dengeli">Balanced</option><option value="2" data-tr="Sosyal">Social</option></select></label>
+        </div>
+        <div class="two">
+          <label><span data-tr="Evde geçen zaman">Time at home</span><select id="home"><option value="0" data-tr="Çoğunlukla dışarıda">Mostly out</option><option value="1" selected data-tr="Yarı yarıya">About half</option><option value="2" data-tr="Çoğunlukla evde">Mostly home</option></select></label>
+          <label><span data-tr="Ders çalışma saati">Study hours</span><select id="study"><option value="0" data-tr="Gündüz">Daytime</option><option value="1" selected data-tr="Akşam">Evening</option><option value="2" data-tr="Gece geç">Late night</option></select></label>
+        </div>
+        <label><span data-tr="Kişisel alan">Personal space</span><select id="space"><option value="0" data-tr="Paylaşmayı severim">I like sharing</option><option value="1" selected data-tr="Dengeli">Balanced</option><option value="2" data-tr="Mahremiyete önem veririm">I need privacy</option></select></label>
+      </form>
+    </div>
+    <div>
+      <div class="reshead"><div><h3 id="count"></h3><p id="reqCount"></p></div><div class="seg" role="group" aria-label="Filter matches"><button type="button" class="on" data-show="top" data-tr="İlk 5">Top 5</button><button type="button" data-show="all" data-tr="Tümü">All students</button><button type="button" data-show="fav" data-tr="Kaydedilenler">Saved</button></div></div>
+      <div class="cards" id="cards"></div>
+      <p class="fine" data-tr="Örnek öğrenci profilleri gösterilmektedir. Özetler profil cevaplarından yazılır; tam sürümde bir yapay zekâ API'si kullanılır.">Sample student profiles for demonstration. Summaries are written from profile answers; the full version uses an AI API.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="rooms"><div class="wrap">
+  <div class="head"><div><h2 data-tr="Kampüse yakın paylaşımlı odalar">Shared rooms near campus</h2><p class="sub" data-tr="Öğrenciler, yurtlar ve ev sahiplerinden ilanlar. Her yeni ilan yayına girmeden önce incelenir.">Listings from students, dormitories and landlords. Each new listing is reviewed before it goes public.</p></div><button class="btn" type="button" id="postBtn" data-tr="Oda ilanı ver">Post a room</button></div>
+  <div class="filters">
+    <label><span data-tr="En yüksek kira (TL)">Max rent (TL)</span><input id="rMax" type="number" step="500" value="18000"></label>
+    <label><span data-tr="Semt">District</span><select id="rDist"></select></label>
+    <label><span data-tr="Kampüse ulaşım">Commute</span><select id="rTime"><option value="999" data-tr="Fark etmez">Any</option><option value="10" data-tr="En fazla 10 dk">Up to 10 min</option><option value="20" data-tr="En fazla 20 dk">Up to 20 min</option><option value="30" data-tr="En fazla 30 dk">Up to 30 min</option></select></label>
+    <label><span data-tr="Sırala">Sort by</span><select id="rSort"><option value="r" data-tr="En düşük kira">Lowest rent</option><option value="t" data-tr="En kısa ulaşım">Shortest commute</option><option value="f" data-tr="Önce kaydedilenler">Saved first</option></select></label>
+  </div>
+  <div class="rooms" id="roomList"></div>
+  <p class="fine"><span data-tr="Örnek ilanlar gösterilmektedir.">Sample listings for demonstration.</span> <button class="linkbtn" type="button" data-mod style="padding:0;min-height:0;text-decoration:underline" data-tr="Moderasyon panelini aç (ekip)">Open the moderation panel (team)</button></p>
+</div></section>
+
+<section class="band safe" id="safety"><div class="wrap">
+  <h2 data-tr="Güven üzerine kurulu">Built around trust</h2>
+  <p class="sub" style="color:#c9cde6" data-tr="Yeni biriyle aynı eve taşınmak büyük bir karar. Bu kurallar her üye için geçerli.">Moving in with someone new is a big decision. These rules apply to every member.</p>
+  <div class="g">
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2 3 5v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V5z"/><path d="m7.5 11 2.5 2.5 4.5-5"/></svg></div><h3 data-tr="Sadece doğrulanmış öğrenciler">Verified students only</h3><p data-tr="Kayıt için üniversite e-postası gerekir; bu da sahte hesapları dışarıda tutar.">Registration requires a university email address, which keeps fake accounts out.</p></div>
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="16" height="15" rx="3"/><path d="M7 9h8M7 13h5"/></svg></div><h3 data-tr="İncelenmiş ilanlar">Reviewed listings</h3><p data-tr="Her oda yayınlanmadan önce moderasyon ekibimiz tarafından kontrol edilir ve herkes bir profili ya da ilanı şikâyet edebilir.">Our moderation team checks every room before it goes public, and anyone can report a profile or post.</p></div>
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#a9b8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="14" height="10" rx="2"/><path d="M7 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3 data-tr="Sen onay verene kadar gizli">Private until you agree</h3><p data-tr="Mesajlaşma ve iletişim bilgileri iki öğrenci de kabul edene kadar kapalıdır, KVKK'ya uygun şekilde.">Messaging and contact details stay closed until both students accept, in line with KVKK.</p></div>
+  </div>
+</div></section>
+
+<section class="band mistbg" id="plans"><div class="wrap">
+  <div class="head"><div><h2 data-tr="Tüm öğrencilere ücretsiz">Free for every student</h2><p class="sub" data-tr="İlk aşamada RoomieMatch'in tüm özellikleri ücretsizdir. İsteğe bağlı premium özellikler, kullanıcı ihtiyaçlarına ve platformun sürdürülebilirliğine göre ileride değerlendirilebilir.">In the first stage, every RoomieMatch feature is free. Optional premium features may be considered in the future, based on user needs and the platform's sustainability.</p></div></div>
+  <div class="plans">
+    <div class="plan hot"><h3 data-tr="Öğrenci">Student</h3><div class="p" data-tr="Ücretsiz">Free</div><p class="t" data-tr="Pilot sürecinde her şey dahil.">Everything included during the pilot.</p><ul><li data-tr="Profil ve eşleşme">Profile and matching</li><li data-tr="Eşleşme açıklamaları">Match explanations</li><li data-tr="Oda arama, istek ve mesajlaşma">Room search, requests and messaging</li><li data-tr="Yeni eşleşmeler için e-posta bildirimi">Email alerts for new matches</li></ul><button class="btn" type="button" data-sign data-tr="Ücretsiz başla">Start free</button></div>
+    <div class="plan"><h3 data-tr="Olası premium özellikler">Possible premium features</h3><div class="p" style="font-size:24px" data-tr="İleride">Later</div><p class="t" data-tr="Kullanıcı geri bildirimine göre değerlendirilecek.">To be evaluated with user feedback.</p><ul><li data-tr="Ayrıntılı yapay zekâ eşleşme raporları">Detailed AI match reports</li><li data-tr="Dönem başında profil öne çıkarma">Profile boost at semester start</li><li data-tr="Sınırsız iletişim isteği">Unlimited contact requests</li></ul></div>
+    <div class="plan"><h3 data-tr="İlan verenler için">For accommodation providers</h3><div class="p" style="font-size:24px" data-tr="İleride">Later</div><p class="t" data-tr="Yurtlar ve ev sahipleri için olası seçenekler.">Possible options for dormitories and landlords.</p><ul><li data-tr="Öne çıkan ilanlar">Promoted listings</li><li data-tr="Doğrulanmış ilan veren rozeti">Verified provider badge</li><li data-tr="İlan istatistikleri">Listing statistics</li></ul><button class="btn" type="button" id="postBtn2" data-tr="Ücretsiz ilan ver">Post a listing for free</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="feedback"><div class="wrap">
+  <div class="head"><div><h2 data-tr="Gelişmemize yardım et">Help us improve</h2><p class="sub" data-tr="Başarımızı öğrencilerin platformu nasıl değerlendirdiğiyle ölçüyoruz. Cevapların pilot sonuçlarına hemen yansır.">We measure success by how students rate the platform. Your answers appear in the pilot results right away.</p></div></div>
+  <div class="fb">
+    <div class="panel">
+      <form id="fbf">
+        <div class="q"><span data-tr="RoomieMatch'ten ne kadar memnunsun?">How satisfied are you with RoomieMatch?</span><div class="scale" id="sat"></div></div>
+        <div class="q"><span data-tr="Kullanması ne kadar kolaydı?">How easy was it to use?</span><div class="scale" id="ease"></div></div>
+        <label><span data-tr="Bir arkadaşına önerir misin?">Would you recommend it to a friend?</span><select id="rec"><option value="yes" data-tr="Evet">Yes</option><option value="maybe" data-tr="Belki">Maybe</option><option value="no" data-tr="Hayır">No</option></select></label>
+        <label><span data-tr="Neyi geliştirmeliyiz?">What should we improve?</span><textarea id="cm" data-trph="İsteğe bağlı" placeholder="Optional"></textarea></label>
+        <p class="err" id="fbErr" hidden data-tr="Lütfen bir memnuniyet puanı seç.">Please choose a satisfaction score.</p>
+        <button class="btn" type="submit" data-tr="Geri bildirim gönder">Send feedback</button>
+      </form>
+    </div>
+    <div>
+      <div class="kpis">
+        <div><b id="kS">–</b><span data-tr="Ortalama memnuniyet">Average satisfaction</span><em data-tr="Hedef: 5 üzerinden 4,0">Target 4.0 of 5</em></div>
+        <div><b id="kR">–</b><span data-tr="Tavsiye eder">Would recommend</span><em data-tr="Hedef: %80">Target 80%</em></div>
+        <div><b id="kM">–</b><span data-tr="Ortalama eşleşme puanı">Average match rating</span><em data-tr="Hedef: 5 üzerinden 4,0">Target 4.0 of 5</em></div>
+        <div><b id="kN">0</b><span data-tr="Anket cevabı">Survey responses</span><em data-tr="Hedef: 30 pilot kullanıcı">Target 30 pilot users</em></div>
+      </div>
+      <p class="fine" data-tr="Bu tarayıcıdan gönderilen cevaplara göre.">Results from answers sent in this browser.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band mistbg" id="faq"><div class="wrap faqg">
+  <div><h2 data-tr="Sorular">Questions</h2><p class="sub" data-tr="Cevabını bulamadın mı? Geri bildirim formunu kullan, sana dönelim.">Can't find an answer? Use the feedback form and we'll get back to you.</p></div>
+  <div>
+    <details><summary data-tr="RoomieMatch'i kimler kullanabilir?">Who can use RoomieMatch?</summary><p data-tr=".edu.tr e-posta adresi olan her üniversite öğrencisi. Değişim öğrencileri misafir oldukları üniversitenin e-postasıyla kayıt olabilir.">Any university student with a .edu.tr email address. Exchange students can sign up with their host university email.</p></details>
+    <details><summary data-tr="Uyum puanı nasıl hesaplanıyor?">How is the compatibility score calculated?</summary><p data-tr="On bir cevabı karşılaştırıyoruz: bütçe (20 puan), uyku saati (15), düzen (15), semt (10), sigara (10); evcil hayvan, misafir, ev ortamı, evde geçen zaman, ders çalışma saati ve kişisel alan (5'er puan). Toplam 100 puandır; ağırlıklar öğrenci anketiyle güncellenecektir.">We compare eleven answers: budget (20 points), bedtime (15), tidiness (15), district (10), smoking (10), and pets, guests, home vibe, time at home, study hours and personal space (5 each). The total is 100; the weights will be updated with our student survey.</p></details>
+    <details><summary data-tr="Mesajlaşma ne zaman açılıyor?">When can we start messaging?</summary><p data-tr="İki taraf da isteği kabul ettiğinde. O zamana kadar sadece adın, yaşın, bölümün ve cevapların görünür.">As soon as you both accept a request. Until then, only your first name, age, department and answers are visible.</p></details>
+    <details><summary data-tr="Sahte bir ilanı nasıl şikâyet ederim?">How do I report a fake listing?</summary><p data-tr="Herhangi bir profilde Şikâyet et'i kullan. Moderasyon ekibimiz her şikâyeti inceler ve sahte içerikleri kaldırır.">Use Report on any profile. Our moderation team reviews every report and removes fake content.</p></details>
+    <details><summary data-tr="Öğrenci e-postam yoksa siteyi deneyebilir miyim?">Can I try the site without a student email?</summary><p data-tr="Evet. Kayıt penceresindeki Demo hesabıyla dene butonu, örnek bir öğrenci hesabıyla tüm özellikleri açar.">Yes. The Try the demo account button in the sign-up window opens every feature with a sample student account.</p></details>
+    <details><summary data-tr="RoomieMatch ücretsiz mi?">Is RoomieMatch free?</summary><p data-tr="Evet. İlk aşamada tüm özellikler ücretsizdir. Premium özellikler ileride kullanıcı ihtiyaçlarına göre değerlendirilebilir.">Yes. In the first stage every feature is free. Premium features may be considered later, based on user needs.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top">Roomie<span>Match</span></a><p style="margin-top:12px;max-width:30em" data-tr="İstanbul'daki öğrenciler için ev arkadaşı eşleştirme. İstanbul Medipol Üniversitesi Bilgisayar Mühendisliği öğrencilerinin grup projesi.">Student roommate matching for Istanbul. A group project by Computer Engineering students at Istanbul Medipol University.</p></div>
+  <div><h3 data-tr="Ürün">Product</h3><a href="#match" data-tr="Eşleşmeler">Matches</a><a href="#rooms" data-tr="Odalar">Rooms</a><a href="#plans" data-tr="Planlar">Plans</a></div>
+  <div><h3 data-tr="Destek">Support</h3><a href="#safety" data-tr="Güvenlik">Safety</a><a href="#faq" data-tr="SSS">FAQ</a><button class="fl" type="button" data-mod data-tr="Moderasyon paneli">Moderation panel</button></div>
+  <div class="bt"><span>© 2026 RoomieMatch</span><span data-tr="Demo sürüm: girdiğin bilgiler tarayıcında kalır.">Demo version: what you enter stays in your browser.</span></div>
+</div></footer>
+
+<dialog id="dSign"><form class="in" id="signF" method="dialog">
+  <div class="x"><h2 style="font-size:26px" data-tr="Profilini oluştur">Create your profile</h2><button type="button" class="cl" data-close aria-label="Close">×</button></div>
+  <label><span data-tr="Ad">First name</span><input id="sName" required autocomplete="given-name"></label>
+  <label><span data-tr="Üniversite e-postası">University email</span><small data-tr=".edu.tr ile bitmeli">must end with .edu.tr</small><input id="sMail" type="email" required placeholder="name@std.medipol.edu.tr"></label>
+  <label><span data-tr="Bölüm">Department</span><input id="sDep" data-trph="Bilgisayar Mühendisliği" placeholder="Computer Engineering"></label>
+  <label class="check"><input type="checkbox" id="sNot" checked><span data-tr="Profilime uyan yeni eşleşmeleri ve ilanları e-postayla gönder">Email me new matches and listings that fit my profile</span></label>
+  <label class="check"><input type="checkbox" id="sKvkk" required><span data-tr="Verilerimin KVKK kapsamında işlenmesini kabul ediyorum">I agree to the processing of my data under KVKK</span></label>
+  <p class="err" id="sErr" hidden></p>
+  <button class="btn" type="submit" data-tr="Hesap oluştur">Create account</button>
+  <div class="or"><i></i><span data-tr="Öğrenci e-postan yok mu?">No student email?</span><i></i></div>
+  <button class="btn out" type="button" id="demoBtn" data-tr="Demo hesabıyla dene">Try the demo account</button>
+</form></dialog>
+
+<dialog id="dPost"><form class="in" id="postF" method="dialog">
+  <div class="x"><h2 style="font-size:26px" data-tr="Oda ilanı ver">Post a room</h2><button type="button" class="cl" data-close aria-label="Close">×</button></div>
+  <label><span data-tr="Başlık">Title</span><input id="pT" required maxlength="60" data-trph="3+1 dairede aydınlık oda" placeholder="Bright room in 3+1 flat"></label>
+  <div class="two"><label><span data-tr="Kira (TL)">Rent (TL)</span><input id="pR" type="number" required min="1000" step="500"></label><label><span data-tr="Ulaşım (dk)">Commute (min)</span><input id="pC" type="number" required min="1" max="120"></label></div>
+  <label><span data-tr="Semt">District</span><select id="pD"></select></label>
+  <label><span data-tr="Detaylar">Details</span><input id="pM" maxlength="80" data-trph="Eşyalı, 2 ev arkadaşı, faturalar dahil" placeholder="Furnished, 2 flatmates, bills included"></label>
+  <button class="btn" type="submit" data-tr="İncelemeye gönder">Submit for review</button>
+</form></dialog>
+
+<dialog id="dProf"><div class="in" id="profIn"></div></dialog>
+<dialog id="dChat"><div class="in" id="chatIn"></div></dialog>
+<dialog id="dMod" class="wide"><div class="in" id="modIn"></div></dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D=['Beykoz (Kavacık)','Üsküdar','Kadıköy','Beşiktaş','Fatih','Bağcılar'];
+let lang='en';
+const T=(en,tr)=>lang==='tr'?tr:en;
+const SL=[['early sleeper','erken yatar'],['normal sleeper','normal saatte yatar'],['night owl','gece kuşu']];
+const NO=[['quiet','sakin'],['balanced','dengeli'],['social','sosyal']];
+const AVC=['n','','s'];
+const P=[
+{n:'Elif',a:20,u:['Computer Engineering','Bilgisayar Mühendisliği'],b:14000,d:0,s:1,c:5,sm:'no',p:'ok',g:0,no:0,h:1,st:0,ps:1},
+{n:'Mert',a:21,u:['Medicine','Tıp'],b:16000,d:1,s:0,c:4,sm:'no',p:'no',g:1,no:0,h:2,st:0,ps:2},
+{n:'Zeynep',a:19,u:['Law','Hukuk'],b:12000,d:0,s:1,c:3,sm:'no',p:'ok',g:1,no:1,h:1,st:1,ps:1},
+{n:'Can',a:22,u:['Business','İşletme'],b:20000,d:3,s:2,c:2,sm:'yes',p:'ok',g:2,no:2,h:0,st:2,ps:0},
+{n:'Ayşe',a:20,u:['Nursing','Hemşirelik'],b:11000,d:4,s:0,c:5,sm:'no',p:'no',g:0,no:0,h:2,st:0,ps:2},
+{n:'Burak',a:23,u:['Industrial Eng.','Endüstri Müh.'],b:15000,d:2,s:1,c:4,sm:'no',p:'ok',g:1,no:1,h:1,st:1,ps:1},
+{n:'Selin',a:21,u:['Psychology','Psikoloji'],b:17000,d:2,s:2,c:3,sm:'no',p:'ok',g:2,no:2,h:0,st:2,ps:0},
+{n:'Emre',a:20,u:['Electrical Eng.','Elektrik-Elektronik Müh.'],b:13000,d:0,s:2,c:3,sm:'yes',p:'no',g:1,no:1,h:2,st:2,ps:1},
+{n:'Deniz',a:22,u:['Pharmacy','Eczacılık'],b:15500,d:1,s:1,c:4,sm:'no',p:'ok',g:0,no:0,h:1,st:1,ps:2},
+{n:'Lina',a:21,u:['Architecture (Erasmus)','Mimarlık (Erasmus)'],b:18000,d:3,s:1,c:4,sm:'no',p:'ok',g:1,no:1,h:1,st:1,ps:1}];
+const R0=[
+{id:'r1',t:['Bright room in 3+1 flat','3+1 dairede aydınlık oda'],d:0,r:13500,c:8,m:['Furnished · 2 flatmates','Eşyalı · 2 ev arkadaşı']},
+{id:'r2',t:['Double room with sea view','Deniz manzaralı geniş oda'],d:1,r:16000,c:25,m:['Near Marmaray · 2 flatmates','Marmaray yakını · 2 ev arkadaşı']},
+{id:'r3',t:['Room in a student house','Öğrenci evinde oda'],d:2,r:17500,c:35,m:['Moda · balcony · bills included','Moda · balkonlu · faturalar dahil']},
+{id:'r4',t:['Private dorm, shared room','Özel yurt, paylaşımlı oda'],d:0,r:11000,c:5,m:['Campus shuttle · meals included','Kampüs servisi · yemek dahil']},
+{id:'r5',t:['Loft room near Haliç campus','Haliç kampüsüne yakın çatı katı'],d:4,r:12500,c:10,m:['Quiet street · tram nearby','Sakin sokak · tramvaya yakın']},
+{id:'r6',t:['Large room in 4+1','4+1 dairede büyük oda'],d:3,r:21000,c:30,m:['Near the Bosphorus · 3 flatmates','Boğaz yakını · 3 ev arkadaşı']},
+{id:'r7',t:['Compact budget room','Uygun fiyatlı küçük oda'],d:5,r:9000,c:40,m:['Metro M1 · single bed','M1 metro · tek kişilik yatak']},
+{id:'r8',t:['Room with own bathroom','Banyolu oda'],d:1,r:19500,c:20,m:['Altunizade · gym in building','Altunizade · binada spor salonu']}];
+const REPLIES=[['Hi! Nice to meet you. When are you planning to move?','Merhaba! Tanıştığımıza memnun oldum. Ne zaman taşınmayı düşünüyorsun?'],['Sounds good. Do you want to see the flat this weekend?','Güzel. Bu hafta sonu evi görmek ister misin?'],["I'm usually home after 18:00, we could call then.",'Genelde 18:00\'den sonra evdeyim, o zaman konuşabiliriz.'],['Great, let\'s keep in touch here.','Harika, buradan konuşmaya devam edelim.']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl=n=>Number(n).toLocaleString('tr-TR')+' TL';
+const L=v=>Array.isArray(v)?T(v[0],v[1]):v;
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const seed={user:null,rates:{},req:{},rep:{Can:['Profile photo may be fake','Profil fotoğrafı sahte olabilir']},removed:{},rooms:[{id:'s1',t:['Room near Kavacık metro','Kavacık metrosuna yakın oda'],d:0,r:12000,c:12,m:['2 flatmates · furnished','2 ev arkadaşı · eşyalı'],s:'pending',by:['Sample landlord','Örnek ev sahibi']}],fb:[],fav:{p:[],r:[]},chats:{}};
+let st={...seed,...load('rm-state',{})};st.fav={p:[],r:[],...st.fav};st.chats=st.chats||{};st.removed=st.removed||{};st.rooms=(st.rooms||[]).map((x,i)=>({...x,id:x.id||'old'+i,s:x.s||'pending'}));
+let show='top';
+const keep=()=>save('rm-state',st);
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3400)};
+const heartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const ids=['budget','district','sleep','clean','smoke','pets','guests','noise','home','study','space'];
+const me=()=>({b:+$('budget').value||0,d:+$('district').value,s:+$('sleep').value,c:+$('clean').value,sm:$('smoke').value,p:$('pets').value,g:+$('guests').value,no:+$('noise').value,h:+$('home').value,st:+$('study').value,ps:+$('space').value});
+function fillSelects(){
+  const dv=[$('district').value,$('rDist').value,$('pD').value];
+  const o=all=>(all?`<option value="-1">${T('All districts','Tüm semtler')}</option>`:'')+D.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+  $('district').innerHTML=o(false);$('rDist').innerHTML=o(true);$('pD').innerHTML=o(false);
+  if(dv[0])$('district').value=dv[0];$('rDist').value=dv[1]||'-1';if(dv[2])$('pD').value=dv[2];
+}
+function score(u,o){
+  let s=0;const good=[],bad=[];
+  const bs=Math.max(0,1-Math.abs(u.b-o.b)/Math.max(u.b,1)*2.5);s+=20*bs;
+  if(bs>.6)good.push(T('Similar budget','Benzer bütçe'));else bad.push(T('Different budget','Farklı bütçe'));
+  if(u.d===o.d){s+=10;good.push(T('Same district','Aynı semt'))}else bad.push(T('Other district','Başka semt'));
+  const sd=Math.abs(u.s-o.s);s+=[15,7,0][sd];if(!sd)good.push(T('Same bedtime','Aynı uyku saati'));if(sd===2)bad.push(T('Opposite bedtimes','Zıt uyku saatleri'));
+  const cd=Math.abs(u.c-o.c);s+=15*Math.max(0,1-cd/3);if(cd<=1)good.push(T('Similar tidiness','Benzer düzen'));if(cd>=3)bad.push(T('Tidiness gap','Düzen farkı'));
+  if(u.sm===o.sm){s+=10;if(u.sm==='no')good.push(T('Both non-smokers','İkiniz de içmiyorsunuz'))}else bad.push(T('Smoking differs','Sigara farkı'));
+  if(u.p===o.p)s+=5;else bad.push(T('Pets differ','Evcil hayvan farkı'));
+  s+=5*(1-Math.abs(u.g-o.g)/2);
+  const nd=Math.abs(u.no-o.no);s+=5*(1-nd/2);if(!nd)good.push(T('Same home vibe','Aynı ev ortamı'));
+  s+=5*(1-Math.abs(u.h-o.h)/2);
+  const td=Math.abs(u.st-o.st);s+=5*(1-td/2);if(!td)good.push(T('Same study hours','Aynı çalışma saatleri'));if(td===2)bad.push(T('Different study hours','Farklı çalışma saatleri'));
+  const pd=Math.abs(u.ps-o.ps);s+=5*(1-pd/2);if(!pd)good.push(T('Same privacy needs','Benzer mahremiyet beklentisi'));if(pd===2)bad.push(T('Different privacy needs','Farklı mahremiyet beklentisi'));
+  return {v:Math.round(s),good,bad};
+}
+const join=(a,and)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' '+and+' '+a[a.length-1];
+function summary(u,o){
+  const like=[];
+  if(u.s===o.s)like.push(T('keep a similar bedtime','benzer saatte yatıyorsunuz'));
+  if(Math.abs(u.c-o.c)<=1)like.push(T('care about a tidy flat','düzenli bir ev istiyorsunuz'));
+  if(u.sm===o.sm&&u.sm==='no')like.push(T("don't smoke",'sigara içmiyorsunuz'));
+  if(u.st===o.st)like.push(T('study at similar hours','benzer saatlerde ders çalışıyorsunuz'));
+  if(u.no===o.no)like.push(T(`want a ${NO[o.no][0]} home`,`${NO[o.no][1]} bir ev istiyorsunuz`));
+  const l=like.slice(0,3),diff=Math.abs(u.b-o.b);
+  let t=l.length?T(`You and ${o.n} both ${join(l,'and')}.`,`${o.n} ile ${join(l,'ve')}.`):T(`You and ${o.n} have quite different daily routines.`,`${o.n} ile günlük düzenleriniz oldukça farklı.`);
+  t+=diff<=1500?T(' Your budgets are almost the same.',' Bütçeleriniz neredeyse aynı.'):T(` Budgets differ by about ${tl(Math.round(diff/500)*500)}.`,` Bütçeleriniz yaklaşık ${tl(Math.round(diff/500)*500)} farklı.`);
+  if(u.d!==o.d)t+=T(` ${o.n} prefers ${D[o.d]}.`,` ${o.n} ${D[o.d]} semtini tercih ediyor.`);
+  return t;
+}
+const scored=()=>{const u=me();return P.filter(o=>!st.removed[o.n]).map(o=>({o,i:P.indexOf(o),r:score(u,o),u})).sort((a,b)=>b.r.v-a.r.v)};
+function render(){
+  const u=me();$('cleanV').textContent=[,['Relaxed','Rahat'],['Easygoing','Esnek'],['Average','Orta'],['Tidy','Düzenli'],['Very tidy','Çok düzenli']][u.c].map(x=>x)[lang==='tr'?1:0];
+  const sv={};ids.forEach(k=>sv[k]=$(k).value);save('rm-profile',sv);
+  let list=scored();
+  const strong=list.filter(x=>x.r.v>=70).length,total=list.length;
+  if(show==='top')list=list.slice(0,5);if(show==='fav')list=list.filter(x=>st.fav.p.includes(x.o.n));
+  $('count').textContent=T(`${strong} strong match${strong===1?'':'es'} out of ${total}`,`${total} öğrenciden ${strong} güçlü eşleşme`);
+  const nr=Object.keys(st.req).length;$('reqCount').textContent=nr?T(`${nr} request${nr===1?'':'s'} sent`,`${nr} istek gönderildi`):T('Sorted by compatibility','Uyuma göre sıralandı');
+  $('cards').innerHTML=list.length?list.map(({o,i,r})=>{
+    const rt=st.rates[o.n]||0,rq=st.req[o.n],rp=st.rep[o.n],fv=st.fav.p.includes(o.n),nm=esc(o.n);
+    const note=rq==='accepted'?`<div class="note"><b>${T(`${nm} accepted your request.`,`${nm} isteğini kabul etti.`)}</b> ${T('You can now message each other.','Artık mesajlaşabilirsiniz.')}</div>`:rq==='pending'?`<div class="note">${T(`Request sent. ${nm} will see your profile and can accept.`,`İstek gönderildi. ${nm} profilini görüp kabul edebilir.`)}</div>`:'';
+    return `<article class="mc">
+    <div class="hd"><div class="av ${AVC[i%3]}">${esc(o.n[0])}</div>
+    <div><h3>${nm}<span>${o.a} · ${esc(L(o.u))}</span></h3><p class="meta">${esc(D[o.d])} · ${T('up to','en fazla')} ${tl(o.b)} · ${L(SL[o.s])}${o.sm==='yes'?T(' · smoker',' · sigara içiyor'):''}</p></div>
+    <div class="ring" style="--v:${r.v}"><b>${r.v}%</b></div></div>
+    <p class="sum">${esc(summary(me(),o))}</p>
+    <div class="tags">${r.good.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}${r.bad.slice(0,1).map(t=>`<span class="tag x">${t}</span>`).join('')}</div>
+    ${note}
+    <div class="act"><div class="stars">${[1,2,3,4,5].map(v=>`<button type="button" data-rate="${nm}" data-v="${v}" class="${v<=rt?'on':''}" aria-label="${v}/5">★</button>`).join('')}<span style="margin-left:6px">${rt?T('Thanks for rating','Puanın için teşekkürler'):T('Rate this match','Bu eşleşmeyi puanla')}</span></div>
+    <div class="ar">${rp?`<span class="status" style="color:var(--soft)">${T('Reported','Şikâyet edildi')}</span>`:`<button class="linkbtn" type="button" data-rep="${nm}">${T('Report','Şikâyet et')}</button>`}
+    <button class="heart${fv?' on':''}" type="button" data-favp="${nm}" aria-label="${T('Save','Kaydet')}">${heartSvg}</button>
+    ${rq==='accepted'?`<button class="btn sm" type="button" data-chat="${nm}">${T('Message','Mesaj gönder')}</button>`:rq?`<span class="status">${T('Pending','Bekliyor')}</span>`:`<button class="btn sm" type="button" data-req="${nm}" data-v="${r.v}">${T('Send request','İstek gönder')}</button>`}</div></div>
+  </article>`}).join(''):`<p class="empty">${show==='fav'?T('No saved students yet. Tap the heart on a match to save it.','Henüz kaydedilen öğrenci yok. Kaydetmek için eşleşmedeki kalbe dokun.'):T('No matches yet.','Henüz eşleşme yok.')}</p>`;
+  stats();
+}
+const art=(i,c)=>{const v=i%3,wall=['#e9ecf8','#23275E','#dfe1e6'][v],fg=['#23275E','#a9b8ff','#23275E'][v],win=['#fff','#2f3478','#f4f5f9'][v];
+return `<svg class="pic" viewBox="0 0 320 150" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><rect width="320" height="150" fill="${wall}"/><rect x="176" y="22" width="86" height="70" rx="6" fill="${win}"/><path d="M219 22v70M176 57h86" stroke="${wall}" stroke-width="5"/><circle cx="242" cy="42" r="8" fill="${fg}" opacity=".35"/><rect y="124" width="320" height="26" fill="${fg}" opacity=".12"/><rect x="34" y="86" width="132" height="38" rx="10" fill="${fg}"/><rect x="34" y="70" width="50" height="22" rx="8" fill="${win}" stroke="${fg}" stroke-width="3"/><rect x="40" y="124" width="6" height="12" fill="${fg}"/><rect x="154" y="124" width="6" height="12" fill="${fg}"/><g transform="translate(14 14)"><rect width="${c>9?96:88}" height="28" rx="14" fill="#fff"/><text x="13" y="19" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="13" fill="#23275E">${c} ${T('min','dk')}</text></g></svg>`};
+const allRooms=()=>[...st.rooms.filter(x=>x.s!=='rejected'),...R0];
+function rooms(){
+  const mx=+$('rMax').value||1e9,dd=+$('rDist').value,tm=+$('rTime').value,srt=$('rSort').value,fav=st.fav.r;
+  const l=allRooms().filter(x=>x.r<=mx&&(dd<0||x.d===dd)&&x.c<=tm).sort((a,b)=>srt==='t'?a.c-b.c:srt==='f'?(fav.includes(b.id)-fav.includes(a.id))||a.r-b.r:a.r-b.r);
+  $('roomList').innerHTML=l.length?l.map((x,i)=>{const fv=fav.includes(x.id);return `<article class="room">${art(i,+x.c)}<button class="heart${fv?' on':''}" type="button" data-favr="${esc(x.id)}" aria-label="${T('Save room','Odayı kaydet')}">${heartSvg}</button>
+    <div class="bd"><span class="pr">${tl(x.r)}<small>${T(' / month',' / ay')}</small></span><h3>${esc(L(x.t))}</h3><p>${esc(L(x.m)||'')}</p>
+    <div class="ft"><span style="color:var(--soft)">${esc(D[x.d])}</span>${x.s==='pending'?`<span class="badge p">${T('Pending review','İncelemede')}</span>`:`<span class="badge">${T('Verified','Doğrulandı')}</span>`}</div></div></article>`}).join(''):`<p class="empty">${T('No rooms match these filters. Try a higher budget, a longer commute or all districts.','Bu filtrelere uyan oda yok. Bütçeyi artırmayı, ulaşım süresini uzatmayı ya da tüm semtleri seçmeyi dene.')}</p>`;
+}
+function stats(){
+  const f=st.fb,n=f.length,avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length).toFixed(1):'–';
+  $('kN').textContent=n;$('kS').textContent=avg(f.map(x=>x.s));
+  $('kR').textContent=n?Math.round(f.filter(x=>x.r==='yes').length/n*100)+'%':'–';
+  $('kM').textContent=avg(Object.values(st.rates));
+}
+const uname=()=>st.user?(st.user.demo?T('Guest','Misafir'):st.user.name):'';
+const authUI=()=>{$('navAuth').textContent=st.user?T(`Hi, ${uname()}`,`Merhaba, ${uname()}`):T('Sign up','Kayıt ol')};
+const open=id=>{try{$(id).showModal()}catch(e){$(id).setAttribute('open','')}};
+const xbar=(title)=>`<div class="x"><h2 style="font-size:24px">${title}</h2><button type="button" class="cl" data-close aria-label="Close">×</button></div>`;
+/* profile */
+function profile(){
+  const u=st.user,m=me(),sc=scored();
+  const savedP=sc.filter(x=>st.fav.p.includes(x.o.n)),savedR=allRooms().filter(x=>st.fav.r.includes(x.id));
+  const chats=Object.keys(st.chats);
+  $('profIn').innerHTML=xbar(T('My profile','Profilim'))+`
+  <div class="pf"><div class="av n">${esc(uname()[0]||'?')}</div><div><h3>${esc(uname())}</h3><p class="meta">${esc(u.mail)}</p><div style="margin-top:6px">${u.demo?`<span class="badge p">${T('Demo account','Demo hesap')}</span>`:`<span class="badge">${T('Verified student','Doğrulanmış öğrenci')}</span>`}</div></div></div>
+  <div class="grid2"><div class="kv"><span>${T('Department','Bölüm')}</span>${esc(u.dep||'–')}</div><div class="kv"><span>${T('Budget','Bütçe')}</span>${T('up to','en fazla')} ${tl(m.b)}</div><div class="kv"><span>${T('District','Semt')}</span>${esc(D[m.d])}</div><div class="kv"><span>${T('Routine','Düzen')}</span>${L(SL[m.s])}, ${L(NO[m.no])}</div></div>
+  <label class="check"><input type="checkbox" id="pNot" ${u.notify?'checked':''}><span>${T('Email me new matches and listings','Yeni eşleşmeleri ve ilanları e-postayla gönder')}</span></label>
+  <div class="sec"><h3>${T('Saved students','Kaydedilen öğrenciler')}</h3>${savedP.length?savedP.map(x=>`<div class="li"><span><b>${esc(x.o.n)}</b> · ${x.r.v}%</span>${st.req[x.o.n]==='accepted'?`<button class="btn sm out" type="button" data-chat="${esc(x.o.n)}">${T('Message','Mesaj')}</button>`:''}</div>`).join(''):`<p class="meta">${T('Tap the heart on a match to save it.','Kaydetmek için eşleşmedeki kalbe dokun.')}</p>`}</div>
+  <div class="sec"><h3>${T('Saved rooms','Kaydedilen odalar')}</h3>${savedR.length?savedR.map(x=>`<div class="li"><span>${esc(L(x.t))}</span><b>${tl(x.r)}</b></div>`).join(''):`<p class="meta">${T('Tap the heart on a room to save it.','Kaydetmek için odadaki kalbe dokun.')}</p>`}</div>
+  <div class="sec"><h3>${T('Messages','Mesajlar')}</h3>${chats.length?chats.map(n=>{const c=st.chats[n],lm=c[c.length-1];return `<div class="li"><span><b>${esc(n)}</b> · <span class="meta">${esc(lm.t.slice(0,40))}${lm.t.length>40?'…':''}</span></span><button class="btn sm out" type="button" data-chat="${esc(n)}">${T('Open','Aç')}</button></div>`}).join(''):`<p class="meta">${T('Conversations start when a request is accepted.','Sohbetler bir istek kabul edilince başlar.')}</p>`}</div>
+  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#match" data-go>${T('Edit preferences','Tercihleri düzenle')}</a><button class="btn out" type="button" id="outBtn">${T('Sign out','Çıkış yap')}</button></div>`;
+  bindClose($('profIn'));
+  $('pNot').addEventListener('change',e=>{st.user.notify=e.target.checked;keep();toast(e.target.checked?T('Email alerts on.','E-posta bildirimleri açık.'):T('Email alerts off.','E-posta bildirimleri kapalı.'))});
+  $('outBtn').addEventListener('click',()=>{st.user=null;st.req={};st.chats={};keep();$('dProf').close();authUI();render();toast(T('Signed out.','Çıkış yapıldı.'))});
+  $('profIn').querySelector('[data-go]').addEventListener('click',()=>$('dProf').close());
+}
+/* chat */
+let chatWith=null;
+function chat(n){
+  chatWith=n;const c=st.chats[n]||[];
+  $('chatIn').innerHTML=xbar(`<span style="display:flex;align-items:center;gap:10px"><span class="av n" style="width:36px;height:36px;font-size:14px">${esc(n[0])}</span>${esc(n)}</span>`)+`
+  <div class="chat" id="chatBox">${c.map(m=>`<div class="msg${m.me?' me':''}">${esc(m.t)}<small>${esc(m.at)}</small></div>`).join('')}</div>
+  <form class="send" id="sendF"><input id="msgIn" autocomplete="off" placeholder="${T('Write a message','Bir mesaj yaz')}" aria-label="${T('Message','Mesaj')}"><button class="btn" type="submit">${T('Send','Gönder')}</button></form>
+  <p class="fine" style="margin:0">${T('Sample replies for demonstration.','Örnek cevaplar gösterilmektedir.')}</p>`;
+  bindClose($('chatIn'));
+  const box=$('chatBox');box.scrollTop=box.scrollHeight;
+  $('sendF').addEventListener('submit',e=>{e.preventDefault();const v=$('msgIn').value.trim();if(!v)return;addMsg(n,v,1);chat(n);$('msgIn').focus();
+    setTimeout(()=>{const k=(st.chats[n]||[]).filter(m=>!m.me).length;addMsg(n,L(REPLIES[Math.min(k,REPLIES.length-1)]),0);if(chatWith===n&&$('dChat').open)chat(n)},1400)});
+}
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function addMsg(n,t,mine){(st.chats[n]=st.chats[n]||[]).push({t,me:mine,at:now()});keep()}
+/* moderation */
+let modTab='l';
+function mod(){
+  const pend=st.rooms.filter(x=>x.s==='pending'),reps=Object.entries(st.rep).filter(([n])=>!st.removed[n]);
+  $('modIn').innerHTML=xbar(T('Moderation panel','Moderasyon paneli'))+`
+  <div class="seg" role="group"><button type="button" class="${modTab==='l'?'on':''}" data-tab="l">${T('Listings','İlanlar')} (${pend.length})</button><button type="button" class="${modTab==='r'?'on':''}" data-tab="r">${T('Reports','Şikâyetler')} (${reps.length})</button></div>
+  <div class="mod" style="display:grid;gap:10px">${modTab==='l'?(pend.length?pend.map(x=>`<div class="it"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3>${esc(L(x.t))}</h3><b>${tl(x.r)}</b></div><p>${esc(D[x.d])} · ${x.c} ${T('min to campus','dk kampüse')} · ${esc(L(x.m)||'')} · ${T('posted by','ilan veren:')} ${esc(L(x.by)||T('you','sen'))}</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-ok="${esc(x.id)}">${T('Approve','Onayla')}</button><button class="btn sm out" type="button" data-no="${esc(x.id)}">${T('Reject','Reddet')}</button></div></div>`).join(''):`<p class="empty">${T('No listings waiting for review.','İncelenmeyi bekleyen ilan yok.')}</p>`)
+  :(reps.length?reps.map(([n,why])=>`<div class="it"><h3>${T('Profile','Profil')}: ${esc(n)}</h3><p>${T('Reason','Sebep')}: ${esc(why===1||why===true?T('Reported by a user','Bir kullanıcı şikâyet etti'):L(why))}</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-rm="${esc(n)}">${T('Remove profile','Profili kaldır')}</button><button class="btn sm out" type="button" data-keep="${esc(n)}">${T('Dismiss report','Şikâyeti kapat')}</button></div></div>`).join(''):`<p class="empty">${T('No open reports.','Açık şikâyet yok.')}</p>`)}</div>
+  <p class="fine" style="margin:0">${T('Team-only view in the full version.','Tam sürümde sadece ekip görebilir.')}</p>`;
+  bindClose($('modIn'));
+}
+$('modIn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tab){modTab=d.tab;mod()}
+  else if(d.ok||d.no){const x=st.rooms.find(r=>r.id===(d.ok||d.no));if(x){x.s=d.ok?'approved':'rejected';keep();rooms();mod();toast(d.ok?T('Listing approved and published.','İlan onaylandı ve yayına alındı.'):T('Listing rejected.','İlan reddedildi.'))}}
+  else if(d.rm){st.removed[d.rm]=1;keep();render();mod();toast(T('Profile removed from matches.','Profil eşleşmelerden kaldırıldı.'))}
+  else if(d.keep){delete st.rep[d.keep];keep();render();mod();toast(T('Report dismissed.','Şikâyet kapatıldı.'))}
+});
+function bindClose(root){root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()))}
+bindClose(document);
+document.querySelectorAll('[data-mod]').forEach(b=>b.addEventListener('click',()=>{mod();open('dMod')}));
+/* language */
+function setLang(l){
+  lang=l;document.documentElement.lang=l;save('rm-lang',l);
+  document.querySelectorAll('[data-tr]').forEach(el=>{if(el.dataset.en==null)el.dataset.en=el.innerHTML;el.innerHTML=l==='tr'?el.dataset.tr:el.dataset.en});
+  document.querySelectorAll('[data-trph]').forEach(el=>{if(el.dataset.enph==null)el.dataset.enph=el.placeholder;el.placeholder=l==='tr'?el.dataset.trph:el.dataset.enph});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  fillSelects();authUI();render();rooms();
+  if($('dProf').open)profile();if($('dMod').open)mod();if($('dChat').open&&chatWith)chat(chatWith);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+/* sign up */
+const signOpen=()=>{if(st.user){profile();open('dProf');return}open('dSign')};
+['navAuth','heroSign'].forEach(i=>$(i).addEventListener('click',signOpen));
+document.querySelectorAll('[data-sign]').forEach(b=>b.addEventListener('click',signOpen));
+const welcome=()=>{authUI();$('dSign').close();render();$('match').scrollIntoView({block:'start'})};
+$('signF').addEventListener('submit',e=>{
+  e.preventDefault();const m=$('sMail').value.trim().toLowerCase(),err=$('sErr');
+  if(!/^[^@\s]+@[^@\s]+\.edu\.tr$/.test(m)){err.textContent=T('Please use your university email address ending in .edu.tr, or try the demo account.','Lütfen .edu.tr ile biten üniversite e-postanı kullan ya da demo hesabını dene.');err.hidden=false;return}
+  err.hidden=true;st.user={name:$('sName').value.trim().slice(0,20),mail:m,dep:$('sDep').value.trim(),notify:$('sNot').checked};keep();welcome();
+  toast(st.user.notify?T(`Welcome, ${st.user.name}. Match alerts will go to ${m}.`,`Hoş geldin ${st.user.name}. Eşleşme bildirimleri ${m} adresine gelecek.`):T(`Welcome, ${st.user.name}.`,`Hoş geldin ${st.user.name}.`));
+});
+$('demoBtn').addEventListener('click',()=>{st.user={name:T('Guest','Misafir'),mail:'demo.student@std.medipol.edu.tr',dep:T('Computer Engineering','Bilgisayar Mühendisliği'),notify:true,demo:1};keep();welcome();toast(T('Signed in with the demo student account.','Demo öğrenci hesabıyla giriş yapıldı.'))});
+/* post */
+const postOpen=()=>open('dPost');$('postBtn').addEventListener('click',postOpen);$('postBtn2').addEventListener('click',postOpen);
+$('postF').addEventListener('submit',e=>{e.preventDefault();
+  st.rooms.unshift({id:'u'+Date.now(),t:$('pT').value.trim(),r:+$('pR').value,c:+$('pC').value,d:+$('pD').value,m:$('pM').value.trim(),s:'pending',by:st.user?st.user.name:null});keep();
+  const r=st.rooms[0];$('postF').reset();$('dPost').close();$('rMax').value=Math.max(+$('rMax').value,r.r);$('rDist').value=-1;$('rTime').value=999;rooms();
+  toast(T('Listing submitted. It goes public after review.','İlan gönderildi. İncelemeden sonra yayına girecek.'));$('rooms').scrollIntoView({block:'start'});
+});
+/* matches */
+function acceptLater(n,ms){setTimeout(()=>{if(st.req[n]!=='pending'||!st.user)return;st.req[n]='accepted';if(!st.chats[n])addMsg(n,L(REPLIES[0]),0);keep();render();toast(T(`${n} accepted your request. You can now message.`,`${n} isteğini kabul etti. Artık mesajlaşabilirsiniz.`))},ms)}
+$('f').addEventListener('input',render);$('f').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('[data-show]').forEach(b=>b.addEventListener('click',()=>{show=b.dataset.show;document.querySelectorAll('[data-show]').forEach(x=>x.classList.toggle('on',x===b));render()}));
+const tog=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);return i<0};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(!b)return;if(!st.user){open('dSign');return}if($('dProf').open)$('dProf').close();chat(b.dataset.chat);open('dChat')});
+$('cards').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.rate){st.rates[d.rate]=+d.v;keep();render()}
+  else if(d.favp){const on=tog(st.fav.p,d.favp);keep();render();toast(on?T(`${d.favp} saved to your profile.`,`${d.favp} profiline kaydedildi.`):T('Removed from saved.','Kaydedilenlerden çıkarıldı.'))}
+  else if(d.rep){st.rep[d.rep]=1;keep();render();toast(T('Report received. Our moderation team will review this profile.','Şikâyet alındı. Moderasyon ekibimiz bu profili inceleyecek.'))}
+  else if(d.req){
+    if(!st.user){toast(T('Create your profile first to send requests.','İstek göndermek için önce profilini oluştur.'));open('dSign');return}
+    const n=d.req;st.req[n]='pending';keep();render();toast(T(`Request sent to ${n}.`,`${n} kişisine istek gönderildi.`));
+    if(+d.v>=60)acceptLater(n,2500);
+  }
+});
+$('roomList').addEventListener('click',e=>{const b=e.target.closest('[data-favr]');if(!b)return;const on=tog(st.fav.r,b.dataset.favr);keep();rooms();toast(on?T('Room saved to your profile.','Oda profiline kaydedildi.'):T('Removed from saved.','Kaydedilenlerden çıkarıldı.'))});
+['rMax','rDist','rTime','rSort'].forEach(i=>$(i).addEventListener('input',rooms));
+/* feedback */
+['sat','ease'].forEach(g=>$(g).innerHTML=[1,2,3,4,5].map(v=>`<label><input type="radio" name="${g}" value="${v}" id="${g}${v}"><span>${v}</span></label>`).join(''));
+$('fbf').addEventListener('submit',e=>{e.preventDefault();
+  const s=document.querySelector('input[name=sat]:checked'),ea=document.querySelector('input[name=ease]:checked');
+  if(!s){$('fbErr').hidden=false;return}$('fbErr').hidden=true;
+  st.fb.push({s:+s.value,e:ea?+ea.value:0,r:$('rec').value,c:$('cm').value.trim().slice(0,500)});keep();$('fbf').reset();stats();toast(T('Thank you for your feedback.','Geri bildirimin için teşekkürler.'));
+});
+/* boot */
+fillSelects();
+const pf=load('rm-profile',null);if(pf)ids.forEach(k=>{if(pf[k]!=null)$(k).value=pf[k]});
+{const sc=scored();Object.keys(st.req).forEach(n=>{const x=sc.find(y=>y.o.n===n);if(st.req[n]==='pending'&&x&&x.r.v>=60)acceptLater(n,2000)})}
+setLang(load('rm-lang',null)||'en');
+}
+</script>
+</body>
+</html>
